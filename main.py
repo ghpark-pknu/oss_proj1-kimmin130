@@ -70,7 +70,7 @@ class Game:
                 self.running = False
             elif self.on_title:
                 self.handle_title_event(event)  # 시작 화면 입력은 여기서만 처리
-            elif event.type == SPAWN_ENEMY and not self.game_over:
+            elif event.type == SPAWN_ENEMY and not self.game_over and not self.paused:
                 enemy = Enemy()
                 self.enemies.add(enemy)
                 self.all_sprites.add(enemy)
@@ -82,7 +82,7 @@ class Game:
                     self.paused = not self.paused
                 # TODO(F2): 스페이스 키를 누르면 self.player.shoot() 으로 총알을 만들어
                 #           self.bullets 와 self.all_sprites 두 그룹에 넣을 것. (게임 오버 중에는 쏘지 않게)
-                if event.key == pygame.K_SPACE and not self.game_over:
+                if event.key == pygame.K_SPACE and not self.game_over and not self.paused:
                     bullet = self.player.shoot()
                     self.bullets.add(bullet)
                     self.all_sprites.add(bullet)
