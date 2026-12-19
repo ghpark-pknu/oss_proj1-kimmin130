@@ -27,8 +27,11 @@ def load_high_score():
 def save_high_score(score):
     """최고 점수를 HIGHSCORE_FILE 에 저장한다."""
     # TODO(F5): score 를 파일에 저장할 것. (다음 실행 때 load_high_score() 로 읽을 수 있게)
-    with open(HIGHSCORE_FILE, "w") as file:
-        file.write(str(score))
+    try:
+        with open(HIGHSCORE_FILE, "w") as file:
+            file.write(str(score))
+    except OSError as error:  # 읽기 전용 파일, 권한 없음 등
+        print(f"최고 점수를 저장하지 못했습니다: {error}")
 
 
 class Game:
