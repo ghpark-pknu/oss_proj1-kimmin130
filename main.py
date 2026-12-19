@@ -20,7 +20,7 @@ def load_high_score():
     try:
         with open(HIGHSCORE_FILE, "r") as file:
             return int(file.read())
-    except (FileNotFoundError, ValueError):
+    except (OSError, ValueError):  # 파일 없음·권한 없음·폴더 등 읽기 실패, 숫자 아님
         return 0
 
 
