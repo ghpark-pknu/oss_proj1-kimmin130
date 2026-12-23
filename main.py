@@ -19,7 +19,7 @@ def load_high_score():
     #           파일이 없거나 내용이 숫자가 아니면 0 을 반환할 것.
     try:
         with open(HIGHSCORE_FILE, "r") as file:
-            return int(file.read())
+            return max(0,int(file.read()))
     except (OSError, ValueError):  # 파일 없음·권한 없음·폴더 등 읽기 실패, 숫자 아님
         return 0
 
